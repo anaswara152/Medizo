@@ -1,0 +1,199 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>HospitalHome</h1>
+    <a href="{% url 'view_doctors' %}">Approvals</a>
+        <a href="{% url 'logoutuser' %}">Logout</a>
+        <a href="{% url 'view_schedules' %}">Schedule</a>
+        <a href="{% url 'add_doctors' %}">Add_Doctors</a>
+<a href="{% url 'view_accepted_doctors' %}">View docots</a>
+<a href="{% url 'view_removed_doctors' %}">Removed_doctors</a>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Home | Medizo</title>
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'Clinic-1.0.0/assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'Clinic-1.0.0/assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'Clinic-1.0.0/assets/vendor/aos/aos.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'Clinic-1.0.0/assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+<body class="index-page">
+
+<!-- ===== HEADER ===== -->
+<header id="header" class="header fixed-top">
+  <div class="topbar d-flex align-items-center text-light py-1">
+    <div class="container d-flex justify-content-between">
+      <span>medizodoctorshospitals@gmail.com</span>
+      <span>+91 98765 43210</span>
+    </div>
+  </div>
+
+  <div class="branding">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="{% url 'hospitalhome' %}" class="logo">
+        <h1 class="sitename">Medizo</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'hospitalhome' %}" class="active">Home</a></li>
+          <li><a href="{% url 'view_doctors' %}">Doctor Approvals</a></li>
+          <li><a href="{% url 'view_schedules' %}">Schedules</a></li>
+          <li><a href="{% url 'logoutuser' %}">Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main class="main mt-5 pt-4">
+
+  <!-- ===== WELCOME ===== -->
+<!-- ===== WELCOME SECTION ===== -->
+<section class="section light-background py-5">
+  <div class="container text-center" data-aos="fade-up">
+    <h2 class="mb-2">Welcome {{ user.first_name }}</h2>
+    <p class="text-muted mb-0">
+      Manage doctors, schedules, and hospital operations efficiently.
+    </p>
+  </div>
+</section>
+
+<!-- ===== DASHBOARD SECTION ===== -->
+<section class="section py-5">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="section-title text-center mb-5">
+      <h2>Hospital Dashboard</h2>
+      <p class="text-muted">Quick access to hospital management</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="row g-4 justify-content-center">
+
+      <!-- Doctor Approvals -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card text-center shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-person-check display-5 text-primary"></i>
+            <h6 class="mt-3">Doctor Approvals</h6>
+            <p class="small text-muted mb-3">
+              Approve or reject doctor requests
+            </p>
+            <a href="{% url 'view_doctors' %}"
+               class="btn btn-sm btn-outline-primary w-100">
+              View Requests
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Doctors -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card text-center shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-person-plus display-5 text-success"></i>
+            <h6 class="mt-3">Add Doctors</h6>
+            <p class="small text-muted mb-3">
+              Register doctors under hospital
+            </p>
+            <a href="{% url 'add_doctors' %}"
+               class="btn btn-sm btn-outline-success w-100">
+              Add Doctor
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctors List -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card text-center shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-people display-5 text-info"></i>
+            <h6 class="mt-3">Doctors List</h6>
+            <p class="small text-muted mb-3">
+              View accepted doctors
+            </p>
+            <a href="{% url 'view_accepted_doctors' %}"
+               class="btn btn-sm btn-outline-info w-100">
+              View Doctors
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Removed Doctors -->
+<div class="col-lg-4 col-md-6">
+  <div class="card text-center shadow-sm h-100 border-0">
+    <div class="card-body">
+      <i class="bi bi-person-x display-5 text-danger"></i>
+      <h6 class="mt-3">Removed Doctors</h6>
+      <p class="small text-muted">
+        View doctors removed from hospital
+      </p>
+      <a href="{% url 'view_removed_doctors' %}"
+         class="btn btn-sm btn-outline-danger">
+        View
+      </a>
+    </div>
+  </div>
+</div>
+
+      <!-- Doctor Schedules -->
+      <div class="col-lg-3 col-md-6">
+        <div class="card text-center shadow-sm h-100 border-0">
+          <div class="card-body">
+            <i class="bi bi-calendar2-week display-5 text-warning"></i>
+            <h6 class="mt-3">Schedules</h6>
+            <p class="small text-muted mb-3">
+              Manage doctor availability
+            </p>
+            <a href="{% url 'view_schedules' %}"
+               class="btn btn-sm btn-outline-warning w-100">
+              Manage Schedules
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer" class="footer">
+  <div class="container text-center py-4">
+    <p>© 2026 Medizo. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Vendor JS -->
+<script src="{% static 'Clinic-1.0.0/assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'Clinic-1.0.0/assets/vendor/aos/aos.js' %}"></script>
+<script>
+  AOS.init();
+</script>
+
+</body>
+</html>

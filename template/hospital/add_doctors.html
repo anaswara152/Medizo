@@ -1,0 +1,108 @@
+{% extends 'hospital/page.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow p-4 rounded-4">
+                <h3 class="text-center mb-4">Doctor Registration</h3>
+                 {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="first_name" class="form-control"
+                                   placeholder="First Name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="last_name" class="form-control"
+                                   placeholder="Last Name" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="text" name="username" class="form-control"
+                               placeholder="Username" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="password" name="password" class="form-control"
+                               placeholder="Password" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Profile Photo</label>
+                        <input type="file" name="profile_photo" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <select name="specialization" class="form-select" required>
+                            <option value="">Select Specialization</option>
+                            <option value="General_Medicine">General Medicine</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Gynecology">Gynecology</option>
+                            <option value="ENT">ENT</option>
+                            <option value="Radiology">Radiology</option>
+                            <option value="Psychiatry">Psychiatry</option>
+                            <option value="Oncology">Oncology</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <select name="qualification" class="form-select" required>
+                            <option value="" disabled selected>Select Qualification</option>
+                            <option value="MBBS">MBBS</option>
+                            <option value="BDS">BDS</option>
+                            <option value="MD">MD</option>
+                            <option value="MS">MS</option>
+                            <option value="DNB">DNB</option>
+                            <option value="DM">DM</option>
+                            <option value="MCh">MCh</option>
+                            <option value="DCH">DCH</option>
+                            <option value="DGO">DGO</option>
+                            <option value="D.Ortho">D.Ortho</option>
+                            <option value="DA">DA</option>
+                            <option value="Fellowship in Cardiology">Fellowship in Cardiology</option>
+                            <option value="Fellowship in Neurology">Fellowship in Neurology</option>
+                            <option value="Fellowship in Dermatology">Fellowship in Dermatology</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="number" name="experience_years" class="form-control"
+                               placeholder="Experience (Years)" min="0" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="text" name="registration_no" class="form-control"
+                               placeholder="Medical Council Registration No" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Register Doctor
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

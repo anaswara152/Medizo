@@ -1,0 +1,97 @@
+{% extends 'hospital/page.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-4">
+
+  <div class="section-title text-center mb-4">
+    <h2>Accepted Doctors</h2>
+    <p class="text-muted">Doctors currently active in this hospital</p>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped mb-0 align-middle">
+          <thead class="table-light text-center">
+            <tr>
+              <th>Registration No</th>
+              <th>Photo</th>
+              <th>Name</th>
+              <th>Specialization</th>
+              <th>Qualification</th>
+              <th>Experience</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for doctor in acceptedoctors %}
+            <tr>
+
+              <td class="text-center">{{ doctor.registration_no }}</td>
+
+              <td class="text-center">
+                {% if doctor.profile_photo %}
+                  <img src="{{ doctor.profile_photo.url }}"
+                       class="rounded-circle"
+                       width="60" height="60">
+                {% else %}
+                  <img src="{% static 'images/default_doctor_profile_pic.jpg' %}"
+                       class="rounded-circle"
+                       width="60" height="60">
+                {% endif %}
+              </td>
+
+              <td>
+                {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+              </td>
+
+              <td>{{ doctor.specialization }}</td>
+              <td>{{ doctor.qualification }}</td>
+              <td>{{ doctor.experience_years }} yrs</td>
+
+              <td class="text-success fw-semibold">
+                {{ doctor.status|capfirst }}
+              </td>
+
+              <td class="text-center">
+
+                <!-- Schedule -->
+                <a href="{% url 'add_schedule' doctor.id %}"
+                   class="btn btn-sm btn-primary mb-1">
+                  Schedule
+                </a>
+
+                <!-- Remove Doctor -->
+                <a href="{% url 'reject_doctors' doctor.id %}"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Remove {{ doctor.user.first_name }} from hospital?')">
+                  Remove
+                </a>
+
+              </td>
+
+            </tr>
+
+            {% empty %}
+            <tr>
+              <td colspan="8" class="text-center text-muted">
+                No accepted doctors found
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

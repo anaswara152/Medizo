@@ -1,0 +1,64 @@
+{% extends 'admin/page.html' %}
+{% block content %}
+<div class="container py-4">
+
+  <h2 class="mb-4">Hospital Registrations</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Location</th>
+          <th>Certificate</th>
+          <th>Facilities</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for hospital in h %}
+        <tr>
+          <td>{{ hospital.hospital_name }}</td>
+          <td>
+            {% if hospital.user.email %}
+              {{ hospital.user.email }}
+            {% else %}
+              <span class="text-muted">NULL</span>
+            {% endif %}
+          </td>
+          <td>{{ hospital.address }}</td>
+          <td>{{ hospital.location }}</td>
+          <td>
+            {% if hospital.registration_certificate %}
+              <a href="{{ hospital.registration_certificate.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                View Certificate
+              </a>
+            {% else %}
+              <span class="text-muted">No Certificate</span>
+            {% endif %}
+          </td>
+          <td>{{ hospital.facilities }}</td>
+          <td>
+            {% if hospital.status == 'pending' %}
+              <a href="{% url 'acccept_hospital' hospital.id %}" class="btn btn-sm btn-success mb-1">Accept</a>
+              <a href="{% url 'reject_hospital' hospital.id %}" class="btn btn-sm btn-danger">Reject</a>
+            {% elif hospital.status == 'approved' %}
+              <span class="badge bg-success">{{ hospital.status }}</span>
+            {% else %}
+              <span class="badge bg-danger">{{ hospital.status }}</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7" class="text-center text-muted">No hospitals found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

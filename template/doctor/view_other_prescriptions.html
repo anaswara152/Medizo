@@ -1,0 +1,75 @@
+{% extends 'doctor/page.html' %}
+{% load static %}
+
+{% block content %}
+
+<h2 class="mb-3">Patient Prescription History</h2>
+
+<div class="card mb-3 p-3">
+    <p><strong>Patient Name:</strong> {{ patient.user.first_name }} {{ patient.user.last_name }} <br></p>
+    <p><strong>Patient ID:</strong> {{ patient.id }}</p>
+</div>
+
+{% for p in prescriptions %}
+<div class="card mb-4 p-3">
+
+    <h5>
+        Prescription Date:
+        {{ p.created_at|date:"d-m-Y H:i" }}
+    </h5>
+
+    <p>
+        <strong>Doctor:</strong>
+        Dr. {{ p.doctor.user.first_name }} ({{ p.doctor.specialization }})<br>
+
+        <strong>Hospital:</strong>
+        {{ p.hospital.hospital_name }}<br>
+
+        <strong>Hospital Address:</strong>
+        {{ p.hospital.address }}
+    </p>
+
+    <h6>Medicines</h6>
+    <table class="table table-bordered">
+        <tr>
+            <td style="white-space: pre-line;">
+                {{ p.medicines|default:"No medicines prescribed" }}
+            </td>
+        </tr>
+    </table>
+
+    <h6>Lab Tests</h6>
+    <table class="table table-bordered">
+        <tr>
+            <th>Tests</th>
+            <th>Report</th>
+        </tr>
+        <tr>
+            <td style="white-space: pre-line;">
+                {{ p.lab_tests|default:"No lab tests prescribed" }}
+            </td>
+            <td>
+                {% if p.report %}
+                    <a href="{{ p.report.url }}" class="btn btn-success btn-sm" target="_blank">
+                        View Report
+                    </a>
+                {% else %}
+                    <span class="text-danger">Not uploaded</span>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+    <h6>Doctor Notes</h6>
+    <p>{{ p.notes|default:"No notes" }}</p>
+
+</div>
+{% empty %}
+<p>No prescriptions found.</p>
+{% endfor %}
+
+<a href="javascript:window.print()" class="btn btn-primary">
+    Print / Download
+</a>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'doctor/page.html' %}
+{% block content %}
+
+<div class="container my-5">
+  {% if messages %}
+    {% for message in messages %}
+        <div class="alert 
+            {% if message.tags == 'success' %}alert-success
+            {% elif message.tags == 'error' %}alert-danger
+            {% elif message.tags == 'warning' %}alert-warning
+            {% else %}alert-info{% endif %}
+            alert-dismissible fade show" role="alert">
+
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+  <!-- Page Title -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">
+      Appointments – {{ hospital.hospital_name }}
+    </h2>
+    <p class="text-muted">
+      View and manage today’s patient appointments
+    </p>
+  </div>
+
+  {% if appointments %}
+  <div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body">
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Token</th>
+              <th>Patient</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for a in appointments %}
+            <tr>
+              <td class="fw-semibold">{{ a.token }}</td>
+
+              <td>
+                {{ a.patient.user.first_name }}
+                {{ a.patient.user.last_name }}
+              </td>
+
+              <td>
+                {{ a.date }}
+              </td>
+
+              <td>
+                <a href="{% url 'add_prescription' a.id %}"
+                   class="btn btn-sm btn-primary">
+                  Consult
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  {% else %}
+    <div class="alert alert-warning text-center mt-4">
+      No pending appointments
+    </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}
+

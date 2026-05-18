@@ -1,0 +1,48 @@
+{% extends 'doctor/page.html' %}
+{% block content %}
+
+<div class="container my-5">
+
+  <!-- Heading -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Select Hospital for Appointments</h2>
+    <p class="text-muted">
+      Choose a hospital to view your scheduled appointments
+    </p>
+  </div>
+
+  {% if hospitals %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm border-0 rounded-4">
+        <ul class="list-group list-group-flush">
+
+          {% for h in hospitals %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">
+              {{ h.hospital_name }}
+            </span>
+
+            <a href="{% url 'doctor_appointments' h.id %}"
+               class="btn btn-sm btn-outline-success">
+              View Appointments
+            </a>
+          </li>
+          {% endfor %}
+
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  {% else %}
+    <div class="alert alert-info text-center mt-4">
+      No hospitals assigned
+    </div>
+  {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'doctor/page.html' %}
+{% block content %}
+<section class="section">
+  <div class="container">
+
+    <div class="section-title text-center">
+      <h2>Edit Profile</h2>
+      <p>Update your personal information</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+
+            <form method="post">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <label class="form-label">Specialization</label>
+              <select name="specialization" id="specialization" class="form-select" required>
+                            <option value="{{doctor.specialization}}">{{doctor.specialization}}</option>
+                            <option value="General_Medicine">General Medicine</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Dermatology">Dermatology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Gynecology">Gynecology</option>
+                            <option value="ENT">ENT</option>
+                            <option value="Radiology">Radiology</option>
+                            <option value="Psychiatry">Psychiatry</option>
+                            <option value="Oncology">Oncology</option>
+                        </select>
+              </div>
+
+
+              <div class="mb-3">
+                <label class="form-label">Qualification</label>
+                 <select name="qualification"  id="specialization" class="form-select" required>
+                        <option value="{{  doctor.qualification }}" disabled selected>{{  doctor.qualification }}</option>
+
+                        <option value="MBBS">MBBS</option>
+                        <option value="BDS">BDS (Dentist)</option>
+
+                        <option value="MD">MD (Doctor of Medicine)</option>
+                        <option value="MS">MS (Master of Surgery)</option>
+                        <option value="DNB">DNB (Diplomate of National Board)</option>
+                        <option value="DM">DM (Super Specialty Medicine)</option>
+                        <option value="MCh">MCh (Super Specialty Surgery)</option>
+
+                        <option value="DCH">DCH (Diploma in Child Health)</option>
+                        <option value="DGO">DGO (Diploma in Gynecology & Obstetrics)</option>
+                        <option value="D.Ortho">D.Ortho (Diploma in Orthopedics)</option>
+                        <option value="DA">DA (Diploma in Anesthesia)</option>
+
+                        <option value="Fellowship in Cardiology">Fellowship in Cardiology</option>
+                        <option value="Fellowship in Neurology">Fellowship in Neurology</option>
+                        <option value="Fellowship in Dermatology">Fellowship in Dermatology</option>
+                    </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Experience</label>
+                <input type="text" name="experience_years" class="form-control"
+                       value="{{  doctor.experience_years }}" required>
+              </div>
+
+             
+              <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">
+                  Update Profile
+                </button>
+                <a href="{% url 'doctorhome' %}" class="btn btn-outline-secondary ms-2">
+                  Cancel
+                </a>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

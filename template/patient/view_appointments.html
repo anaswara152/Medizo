@@ -1,0 +1,78 @@
+{% extends 'patient/page.html' %}
+
+{% block content %}
+
+<style>
+    .page-spacing {
+        padding-top: 90px;
+        padding-bottom: 90px;
+    }
+</style>
+
+<div class="container page-spacing">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="card shadow rounded-4">
+                <div class="card-body">
+
+                    <h3 class="text-center text-primary mb-4">
+                        My Appointments
+                    </h3>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-warning text-center">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    {% if appointments %}
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover align-middle text-center">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Doctor</th>
+                                        <th>Token</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for a in appointments %}
+                                    <tr>
+                                        <td>{{ a.date }}</td>
+                                        <td>{{ a.schedule.start_time }} – {{ a.schedule.end_time }}</td>
+                                        <td>
+                                            Dr. {{ a.doctor.user.first_name }}
+                                            {{ a.doctor.user.last_name }}
+                                        </td>
+                                        <td>{{ a.token }}</td>
+                                        <td>
+                                            <a href="{% url 'cancel_appointment' a.id %}"
+                                               class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Are you sure you want to cancel this appointment?');">
+                                                Cancel
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info text-center">
+                            No appointments found
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

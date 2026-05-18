@@ -1,0 +1,140 @@
+{% extends 'common/page.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow p-4 rounded-4">
+                <h3 class="text-center mb-4 text-primary">
+                    Patient Registration
+                </h3>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Name -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="first_name"
+                                   class="form-control"
+                                   placeholder="First Name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <input type="text" name="last_name"
+                                   class="form-control"
+                                   placeholder="Last Name" required>
+                        </div>
+                    </div>
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <input type="text" name="username"
+                               class="form-control"
+                               placeholder="Username" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <input type="email" name="email"
+                               class="form-control"
+                               placeholder="Email" required>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <input type="password" name="password"
+                               class="form-control"
+                               placeholder="Password" required>
+                    </div>
+
+                    <!-- Age -->
+                    <div class="mb-3">
+                        <input type="number" name="age"
+                               class="form-control"
+                               placeholder="Age" min="0" required>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="mb-3">
+                        <label class="form-label d-block">Gender</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                   type="radio" name="gender"
+                                   id="male" value="Male" required>
+                            <label class="form-check-label" for="male">
+                                Male
+                            </label>
+                        </div>
+
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input"
+                                   type="radio" name="gender"
+                                   id="female" value="Female" required>
+                            <label class="form-check-label" for="female">
+                                Female
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Blood Group -->
+                    <div class="mb-3">
+                        <select name="blood_group"
+                                class="form-select" required>
+                            <option value="" disabled selected>
+                                Select Blood Group
+                            </option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <input type="text" name="phone"
+                               class="form-control"
+                               placeholder="Phone Number"
+                               pattern="[0-9]{10}"
+                               title="Phone number must be exactly 10 digits"
+                               required>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="mb-3">
+                        <textarea name="address"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Address"
+                                  required></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Register
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

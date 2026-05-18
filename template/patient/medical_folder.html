@@ -1,0 +1,119 @@
+{% extends 'patient/page.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <!-- Page Title -->
+    <h2 class="text-center text-primary fw-bold mb-4">
+        Medical Records
+    </h2>
+
+    <!-- Hospital & Doctor Info -->
+    <div class="card shadow-sm rounded-4 mb-4">
+        <div class="card-body">
+            <p class="mb-1">
+                <strong>Hospital:</strong>
+                {{ prescriptions.0.hospital.hospital_name }}
+            </p>
+            <p class="mb-0">
+                <strong>Doctor:</strong>
+                Dr. {{ prescriptions.0.doctor.user.first_name }}
+                {{ prescriptions.0.doctor.user.last_name }}
+            </p>
+        </div>
+    </div>
+
+    <!-- Prescriptions -->
+    <div class="card shadow-sm rounded-4 mb-5">
+        <div class="card-header bg-light fw-semibold">
+            Prescriptions
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0 text-center align-middle">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for p in prescriptions %}
+                    <tr>
+                        <td>{{ p.created_at|date:"d M Y" }}</td>
+                        <td>
+                            <a href="{% url 'download_prescription' p.id %}"
+                               class="btn btn-sm btn-outline-primary me-2">
+                                Download PDF
+                            </a>
+
+                            {% if p.lab_tests %}
+                                {% if p.id not in uploaded_prescription_ids %}
+                                    <a href="{% url 'upload_report' %}?prescription_id={{ p.id }}"
+                                       class="btn btn-sm btn-outline-success">
+                                        Upload Lab Report
+                                    </a>
+                                {% else %}
+                                    <span class="badge bg-success">
+                                        Report Uploaded
+                                    </span>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-muted">
+                            No prescriptions found
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Uploaded Reports -->
+    <div class="card shadow-sm rounded-4">
+        <div class="card-header bg-light fw-semibold">
+            Uploaded Medical Reports
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0 text-center align-middle">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Report Name</th>
+                        <th>Date</th>
+                        <th>File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for r in reports %}
+                    <tr>
+                        <td>{{ r.report_name }}</td>
+                        <td>{{ r.uploaded_at|date:"d M Y" }}</td>
+                        <td>
+                            <a href="{{ r.file.url }}"
+                               target="_blank"
+                               class="btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-muted">
+                            No reports uploaded
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

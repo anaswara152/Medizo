@@ -1,0 +1,119 @@
+{% extends 'common/page.html' %}
+
+{% block content %}
+
+<div class="container my-4">
+    <h2 class="mb-3">Consult Patient</h2>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <p><b>Patient:</b> {{ appointment.patient.user.first_name }}</p>
+
+            <p><b>Age:</b>
+                {% if appointment.patient.age %}
+                    {{ appointment.patient.age }} years
+                {% else %}
+                    <span class="text-muted">Not available</span>
+                {% endif %}
+            </p>
+
+            <p><b>Weight:</b>
+                {% if appointment.weight %}
+                    {{ appointment.weight }} kg
+                {% else %}
+                    <span class="text-muted">Not available</span>
+                {% endif %}
+            </p>
+
+            <p><b>Date:</b> {{ appointment.date }}</p>
+            <p><b>Hospital:</b> {{ appointment.hospital.hospital_name }}</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h4 class="mb-3">Previous Medical History ({{appointment.hospital.hospital_name}})</h4>
+
+    {% if previous_prescriptions %}
+        {% for p in previous_prescriptions %}
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <p>
+                        <b>Date:</b> {{ p.created_at|date:"d M Y" }} <br>
+                        <b>Doctor:</b> Dr. {{ p.doctor.user.first_name }}
+                        ({{ p.doctor.specialization }})
+                    </p>
+
+                    <p><b>Medicines:</b><br>{{ p.medicines }}</p>
+
+                    <p><b>Lab Tests Suggested:</b><br>
+                        {{ p.lab_tests|default:"None" }}
+                    </p>
+
+                    <p><b>Notes:</b><br>
+                        {{ p.notes|default:"No notes" }}
+                    </p>
+
+                    {% if p.reports.all %}
+                        <p><b>Reports:</b></p>
+                        <ul>
+                            {% for r in p.reports.all %}
+                                <li>
+                                    <a href="{{ r.file.url }}" target="_blank">
+                                        {{ r.report_name }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-danger">No reports uploaded</p>
+                    {% endif %}
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No previous consultation history.</p>
+    {% endif %}
+
+    <hr>
+
+    <h4 class="mb-3">Add New Prescription</h4>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Medicines</label>
+                    <textarea name="medicines" class="form-control" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Lab Tests</label>
+                    <textarea name="lab_tests" class="form-control"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Notes</label>
+                    <textarea name="notes" class="form-control"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Prescription
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% if messages %}
+    {% for msg in messages %}
+        <script>
+            alert("{{ msg|escapejs }}");
+        </script>
+    {% endfor %}
+{% endif %}
+{% endblock %}

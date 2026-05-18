@@ -1,0 +1,61 @@
+{% extends 'patient/page.html' %}
+{% block content %}
+
+<div class="container my-4">
+
+    <h2 class="mb-4">Book Appointment</h2>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-info alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <p class="mb-3">
+                <strong>Doctor:</strong>
+                Dr. {{ doctor.user.first_name }} {{ doctor.user.last_name }}
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Select Schedule</label>
+                    <select name="schedule_id" class="form-select" required>
+                        <option value="">-- Select Available Schedule --</option>
+                        {% for s in schedules %}
+                            <option value="{{ s.id }}">
+                                {{ s.date }} ({{ s.start_time }} - {{ s.end_time }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Weight (kg)</label>
+                    <input type="number"
+                           name="weight"
+                           step="0.1"
+                           class="form-control"
+                           required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Book Appointment
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

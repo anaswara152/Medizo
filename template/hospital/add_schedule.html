@@ -1,0 +1,40 @@
+{% extends 'doctor/page.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+<h3>Add Schedule for {{ doctor.full_name }}</h3>
+
+<form method="POST" class="mt-3">
+    {% csrf_token %}
+
+    <div class="mb-2">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Token Limit</label>
+        <input type="number" name="token_limit" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>Start Time</label>
+        <input type="time" name="start_time" class="form-control" required>
+    </div>
+
+    <div class="mb-2">
+        <label>End Time</label>
+        <input type="time" name="end_time" class="form-control" required>
+    </div>
+
+    <div class="form-check mb-3">
+        <input type="checkbox" name="is_available" class="form-check-input" checked>
+        <label class="form-check-label">Available</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Add Schedule</button>
+</form>
+
+</div>
+{% endblock %}

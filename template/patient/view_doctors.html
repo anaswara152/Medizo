@@ -1,0 +1,76 @@
+{% extends 'patient/page.html' %}
+{% block content %}
+<form method="get" class="mb-4">
+  <div class="row g-2">
+
+    <!-- Doctor Name -->
+    <div class="col-md-3">
+      <input type="text"
+             name="doctor_name"
+             class="form-control"
+             placeholder="Doctor name"
+             value="{{ request.GET.doctor_name }}">
+    </div>
+
+    <!-- Hospital Name -->
+    <div class="col-md-3">
+      <input type="text"
+             name="hospital_name"
+             class="form-control"
+             placeholder="Hospital name"
+             value="{{ request.GET.hospital_name }}">
+    </div>
+
+    <!-- Location -->
+    <div class="col-md-3">
+      <input type="text"
+             name="location"
+             class="form-control"
+             placeholder="Location"
+             value="{{ request.GET.location }}">
+    </div>
+
+    <!-- Specialization -->
+    <div class="col-md-3">
+      <select name="category" class="form-select">
+        <option value="">All Specializations</option>
+        {% for c in categories %}
+          <option value="{{ c }}"
+            {% if selected_category == c %}selected{% endif %}>
+            {{ c }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Search Button -->
+    <div class="col-md-12 mt-2">
+      <button class="btn btn-primary w-100">
+        <i class="bi bi-search"></i> Search Doctors
+      </button>
+    </div>
+
+  </div>
+</form>
+{% for s in schedules %}
+  <div class="card mb-3 shadow-sm">
+    <div class="card-body">
+      <h5>{{ s.doctor.user.first_name }}</h5>
+      <p class="mb-1">
+        <strong>Specialization:</strong> {{ s.doctor.specialization }}
+      </p>
+      <p class="mb-1">
+        <strong>Hospital:</strong> {{ s.hospital.hospital_name }}
+      </p>
+      <p class="mb-1">
+        <strong>Location:</strong> {{ s.hospital.location }}
+      </p>
+<a href="{% url 'book_appointment' s.doctor.id s.hospital.id %}" 
+   class="btn btn-sm btn-success mt-2">
+   Book Appointment
+</a>    </div>
+  </div>
+{% empty %}
+  <p class="text-center text-muted">No doctors found</p>
+{% endfor %}
+{% endblock %}

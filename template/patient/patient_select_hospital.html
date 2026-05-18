@@ -1,0 +1,46 @@
+{% extends 'patient/page.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="text-center text-primary fw-bold mb-4">
+        Select Hospital
+    </h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm rounded-4">
+                <div class="card-body">
+
+                    {% if hospitals %}
+                        <ul class="list-group list-group-flush">
+                            {% for h in hospitals %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span class="fw-semibold">
+                                        {{ h.hospital_name }}
+                                    </span>
+
+                                    <a href="{% url 'patient_select_doctor' h.id %}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Select
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-center text-muted mb-0">
+                            No hospitals found
+                        </p>
+                    {% endif %}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

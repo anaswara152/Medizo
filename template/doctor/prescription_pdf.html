@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prescription</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            font-size: 14px;
+        }
+
+        h2, h3 {
+            text-align: center;
+            margin: 5px 0;
+        }
+
+        hr {
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        table, th, td {
+            border: 1px solid #000;
+        }
+
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>PRESCRIPTION</h2>
+<h3>{{ prescription.hospital.hospital_name }}</h3>
+
+<p style="text-align:center;">
+    {{ prescription.hospital.address }} <br>
+    Phone: {{ prescription.hospital.phone }}
+</p>
+
+<hr>
+
+
+<p class="section-title">Patient Details</p>
+<table>
+    <tr>
+        <th>Name</th>
+        <td>
+            {{ prescription.patient.user.first_name }}
+            {{ prescription.patient.user.last_name }}
+        </td>
+    </tr>
+    <tr>
+        <th>Age</th>
+        <td>{{ prescription.patient.age }}</td>
+    </tr>
+    <tr>
+        <th>Gender</th>
+        <td>{{prescription.patient.gender}}</td>
+    </tr>
+    <tr>
+        <th>Weight</th>
+        <td>{{Prescription.appointment.weight}}</td>
+    </tr>
+    <tr>
+        <th>Phone</th>
+        <td>{{ prescription.patient.phone }}</td>
+    </tr>
+</table>
+
+
+<p class="section-title">Doctor Details</p>
+<table>
+    <tr>
+        <th>Name</th>
+        <td>
+            Dr. {{ prescription.doctor.user.first_name }}
+            {{ prescription.doctor.user.last_name }}
+        </td>
+    </tr>
+    <tr>
+        <th>Specialization</th>
+        <td>{{ prescription.doctor.specialization }}</td>
+    </tr>
+    <tr>
+        <th>Date</th>
+        <td>{{ prescription.created_at|date:"d-m-Y H:i" }}</td>
+    </tr>
+</table>
+
+
+<p class="section-title">Medicines</p>
+<table>
+    <tr>
+        <th>Prescription</th>
+    </tr>
+    <tr>
+        <td>{{ prescription.medicines|linebreaksbr }}</td>
+    </tr>
+</table>
+
+
+{% if prescription.lab_tests != 'null' and prescription.lab_tests %}
+<p class="section-title">Lab Tests</p>
+<table>
+    <tr>
+        <th>Tests</th>
+    </tr>
+    <tr>
+        <td>{{ prescription.lab_tests|linebreaksbr }}</td>
+    </tr>
+</table>
+{% endif %}
+
+<!-- Notes -->
+{% if prescription.notes %}
+<p class="section-title">Doctor Notes</p>
+<table>
+    <tr>
+        <th>Notes</th>
+    </tr>
+    <tr>
+        <td>{{ prescription.notes|linebreaksbr }}</td>
+    </tr>
+</table>
+{% endif %}
+
+<div class="footer">
+    <p><strong>Doctor Signature</strong></p>
+    <p>
+        Dr. {{ prescription.doctor.user.first_name }}
+        {{ prescription.doctor.user.last_name }} <br>
+        {{ prescription.doctor.specialization }}
+    </p>
+</div>
+
+</body>
+</html>

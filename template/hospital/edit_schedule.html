@@ -1,0 +1,97 @@
+{% extends 'hospital/page.html' %}
+
+{% block content %}
+
+<div class="container my-4">
+
+  <div class="section-title text-center mb-4">
+    <h2>Edit Schedule</h2>
+    <p class="text-muted">
+      Doctor: {{ schedule.doctor.user.get_full_name }}
+    </p>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-sm">
+        <div class="card-body">
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <!-- Date -->
+            <div class="mb-3">
+              <label class="form-label">Date</label>
+              <input type="date"
+                     name="date"
+                     class="form-control"
+                     value="{{ schedule.date|date:'Y-m-d' }}"
+                     required>
+            </div>
+
+            <!-- Start Time -->
+            <div class="mb-3">
+              <label class="form-label">Start Time</label>
+              <input type="time"
+                     name="start_time"
+                     class="form-control"
+                     value="{{ schedule.start_time|time:'H:i' }}"
+                     required>
+            </div>
+
+            <!-- End Time -->
+            <div class="mb-3">
+              <label class="form-label">End Time</label>
+              <input type="time"
+                     name="end_time"
+                     class="form-control"
+                     value="{{ schedule.end_time|time:'H:i' }}"
+                     required>
+            </div>
+
+            <!-- Token Limit -->
+            <div class="mb-3">
+              <label class="form-label">Token Limit</label>
+              <input type="number"
+                     name="token_limit"
+                     class="form-control"
+                     value="{{ schedule.token_limit }}"
+                     min="0"
+                     required>
+            </div>
+
+            <!-- Availability -->
+            <div class="form-check mb-4">
+              <input class="form-check-input"
+                     type="checkbox"
+                     name="is_available"
+                     id="availableCheck"
+                     {% if schedule.is_available %}checked{% endif %}>
+              <label class="form-check-label" for="availableCheck">
+                Available
+              </label>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between">
+              <button type="submit" class="btn btn-success">
+                Update Schedule
+              </button>
+
+              <a href="{% url 'view_schedules' %}" class="btn btn-secondary">
+                Cancel
+              </a>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
